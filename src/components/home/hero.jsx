@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 import {
   ArrowDown,
   CheckCircle2,
@@ -53,8 +55,8 @@ export function Hero() {
 
           {/* Request a place */}
 
-          <a
-            href="#request"
+          <Link
+            to="/#request"
             className="animate-rise mt-3 inline-flex h-14 w-fit items-center justify-center gap-3 rounded-lg bg-primary px-8 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring"
             style={delay(280)}
           >
@@ -64,7 +66,7 @@ export function Hero() {
               className="size-5"
               aria-hidden="true"
             />
-          </a>
+          </Link>
         </div>
 
         {/* Sourcing service highlights */}
