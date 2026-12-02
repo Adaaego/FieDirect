@@ -1,9 +1,10 @@
 import { Hero } from '../home/hero'
-import { HomeShowcase } from '../home/showcase'
 import { FeeCalculator } from '../home/fee-calculator'
 import { Faq } from '../home/faq'
 import { SourcingSteps } from '../home/sourcing-steps'
 import { RequestForm } from '../home/request-form'
+import { SourcingChecks } from '../home/sourcing-checks'
+
 
 export default function HomePage() {
   return (
@@ -11,7 +12,7 @@ export default function HomePage() {
       <Hero />
       <RequestForm />
       <SourcingSteps compact />
-      <HomeShowcase />
+      <SourcingChecks />
       <FeeCalculator />
       <Faq />
     </>
