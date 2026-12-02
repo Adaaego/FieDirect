@@ -1,5 +1,9 @@
 import { Link } from 'react-router-dom'
+
 import { Logo } from '../shared/logo'
+
+const whatsapp =
+  'https://wa.me/233535702336?text=Hi%20FieDirect%2C%20I%27m%20looking%20for%20a%20place%20in%20Spintex.'
 
 export function SiteFooter() {
   return (
@@ -7,71 +11,73 @@ export function SiteFooter() {
       <div className="page-wrap grid gap-8 py-10 md:grid-cols-[1.5fr_1fr_1fr]">
 
         {/* Brand and description */}
+
         <div className="flex max-w-sm flex-col gap-4">
           <Logo inverted className="h-12" />
 
           <p className="text-sm leading-relaxed text-ink-foreground/70">
-            Every house on FieDirect has been visited by our team.
-            We take the photos, ask the awkward questions and write
-            down the answers. 7–10% service fee by lease length.
-            GH₵70 per viewing. No surprises.
+            A personalised apartment sourcing service for Spintex.
+            Tell us what you need and we'll find it. We visit,
+            verify and share the details before you travel.
           </p>
         </div>
 
-        {/* Renter navigation */}
+        {/* Navigation */}
+
         <nav
-          aria-label="Renters"
+          aria-label="Get started"
           className="flex flex-col gap-3 text-sm"
         >
           <h2 className="font-display text-sm font-bold uppercase tracking-wider text-signal">
-            Renters
+            Get started
           </h2>
 
-          <Link
-            to="/listings"
-            className="text-ink-foreground/80 hover:text-ink-foreground"
+          <a
+            href="/#request"
+            className="text-ink-foreground/80 transition-colors hover:text-ink-foreground"
           >
-            Browse homes
-          </Link>
+            Request a place
+          </a>
 
           <Link
-            to="/areas"
-            className="text-ink-foreground/80 hover:text-ink-foreground"
+            to="/how-it-works"
+            className="text-ink-foreground/80 transition-colors hover:text-ink-foreground"
           >
-            Area guides
-          </Link>
-
-          <Link
-            to="/roommates"
-            className="text-ink-foreground/80 hover:text-ink-foreground"
-          >
-            Find a roommate
+            How it works
           </Link>
 
           <a
-            href="/#faq"
-            className="text-ink-foreground/80 hover:text-ink-foreground"
+            href="/#fees"
+            className="text-ink-foreground/80 transition-colors hover:text-ink-foreground"
           >
-            FAQ
+            Sourcing fees and terms
+          </a>
+
+          <a
+            href="/#faq"
+            className="text-ink-foreground/80 transition-colors hover:text-ink-foreground"
+          >
+            Frequently asked questions
           </a>
         </nav>
 
         {/* Contact information */}
+
         <div className="flex flex-col gap-3 text-sm">
           <h2 className="font-display text-sm font-bold uppercase tracking-wider text-signal">
             Talk to us
           </h2>
 
           <a
-            href="https://wa.me/233000000000"
-            className="text-ink-foreground/80 hover:text-ink-foreground"
+            href={whatsapp}
+            className="text-ink-foreground/80 transition-colors hover:text-ink-foreground"
           >
             WhatsApp the team
           </a>
 
           <a
             href="mailto:hello@fiedirect.com"
-            className="text-ink-foreground/80 hover:text-ink-foreground"
+            className="text-ink-foreground/80 transition-colors hover:text-ink-foreground"
           >
             hello@fiedirect.com
           </a>
@@ -83,6 +89,7 @@ export function SiteFooter() {
       </div>
 
       {/* Copyright */}
+
       <div className="border-t border-ink-foreground/10">
         <p className="page-wrap py-5 text-xs text-ink-foreground/50">
           © {new Date().getFullYear()} FieDirect, Accra.
