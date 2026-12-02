@@ -32,12 +32,12 @@ export function SiteFooter() {
             Get started
           </h2>
 
-          <a
-            href="/#request"
+          <Link
+            to="/#request"
             className="text-ink-foreground/80 transition-colors hover:text-ink-foreground"
           >
             Request a place
-          </a>
+          </Link>
 
           <Link
             to="/how-it-works"
@@ -46,19 +46,19 @@ export function SiteFooter() {
             How it works
           </Link>
 
-          <a
-            href="/#fees"
+          <Link
+            to="/#fees"
             className="text-ink-foreground/80 transition-colors hover:text-ink-foreground"
           >
             Sourcing fees and terms
-          </a>
+          </Link>
 
-          <a
-            href="/#faq"
+          <Link
+            to="/#faq"
             className="text-ink-foreground/80 transition-colors hover:text-ink-foreground"
           >
             Frequently asked questions
-          </a>
+          </Link>
         </nav>
 
         {/* Contact information */}
