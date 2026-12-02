@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import {
   ArrowRight,
   Check,
@@ -8,116 +7,149 @@ import {
   Search,
   ShieldCheck,
   WalletCards,
+  FileText,
 } from 'lucide-react'
 
+import { ghs } from '../../lib/format'
+
 import {
-  ghs,
-  VIEWING_FEE,
-  FIEDIRECT_SHORT_TERM_FEE,
-  FIEDIRECT_LONG_TERM_FEE,
-} from '../../lib/format'
+  SOURCING_FEE,
+  SUCCESS_COMMISSION_RATE,
+  SOURCING_WORKING_DAYS,
+  UPDATE_EVERY_WORKING_DAYS,
+  SHORTLIST_MIN,
+  SHORTLIST_TARGET,
+} from '../../lib/data/sourcing-config'
 
-const viewingFee = ghs(VIEWING_FEE)
+const sourcingFee = ghs(SOURCING_FEE)
 
-const serviceFee = `${Math.round(FIEDIRECT_LONG_TERM_FEE * 100)}–${Math.round(FIEDIRECT_SHORT_TERM_FEE * 100)}%`
+const commissionRate = Math.round(
+  SUCCESS_COMMISSION_RATE * 100
+)
+
+// Apartment sourcing process
 
 const steps = [
   {
-    icon: Search,
-    title: 'Find a place that fits',
+    icon: FileText,
+    title: 'Tell us what you need',
     detail:
-      'Browse real homes with clear rent, advance terms, photos and the details you need before you travel.',
+      'Submit a request with your preferred location, apartment type, budget, move-in date and any other requirements. Our team reviews your request and confirms whether we can help.',
     proof: [
-      'Road and main-road distance',
-      'Water, power and internet',
-      'Landlord-confirmed availability',
+      'Free request and initial consultation',
+      'Search tailored to your requirements',
+      'No payment until you accept the terms',
+    ],
+  },
+  {
+    icon: Search,
+    title: 'We handle the search',
+    detail:
+      `Once your request is accepted and you agree to the sourcing terms, pay the ${sourcingFee} sourcing fee. Our team searches for suitable homes and physically verifies them.`,
+    proof: [
+      `Up to ${SOURCING_WORKING_DAYS} working days`,
+      `Progress updates every ${UPDATE_EVERY_WORKING_DAYS} working days`,
+      'Physical property verification',
     ],
   },
   {
     icon: ClipboardCheck,
-    title: 'See it for yourself',
+    title: 'Review and visit your shortlist',
     detail:
-      `Choose a time for a ${viewingFee} viewing. A FieDirect team member meets you at the gate and walks you through the home.`,
+      'Receive a shortlist of verified apartments with genuine photos, videos, landlord requirements and a full rental-cost breakdown. Choose the homes you would like to visit.',
     proof: [
-      `${viewingFee} per person`,
-      'Meet at the gate',
-      'No pressure to take it',
+      `Target of ${SHORTLIST_TARGET} suitable homes`,
+      `At least ${SHORTLIST_MIN} shortlisted homes`,
+      'No extra viewing fees for the agreed shortlist',
     ],
   },
   {
     icon: KeyRound,
-    title: 'Agree, pay and move in',
+    title: 'Secure your home',
     detail:
-      'When you are happy, we confirm the full amount, prepare the tenancy agreement and stay with you through handover.',
+      'Once you find a home you are happy with, we help confirm the rental terms, coordinate with the landlord and support you through the process of securing it.',
     proof: [
-      'One clear payment breakdown',
-      `${serviceFee} service fee based on lease length`,
-      'A real person to call',
+      'Clear rental terms and costs',
+      `${commissionRate}% commission on total rent advance`,
+      'Commission only when you secure a home',
     ],
   },
 ]
 
+// FieDirect service assurances
+
 const assurances = [
   {
     icon: ShieldCheck,
-    title: 'We visit before we list',
+    title: 'We verify before you visit',
     body:
-      'Our team checks the home and records the practical details agents often leave out.',
+      'Our team physically visits the homes we recommend, captures genuine photos and videos, and checks the practical details that matter to you.',
   },
   {
     icon: WalletCards,
-    title: 'You see the full cost',
+    title: 'You know the full cost',
     body:
-      `Advance rent, the ${viewingFee} viewing fee, utilities and any security deposit are shown upfront. No surprise charges.`,
+      `Rent advance, security deposits, utilities, the ${sourcingFee} sourcing fee and the ${commissionRate}% success commission are clearly explained. No hidden viewing charges for your agreed shortlist.`,
   },
   {
     icon: MessageCircle,
     title: 'You are not on your own',
     body:
-      'From your first question to the day you get the keys, our team is here to help.',
+      'From your initial request to securing your home, our team keeps you informed, answers your questions and handles the legwork.',
   },
 ]
 
-export default function HowItWorksPage({ whatsappNumber = '' }) {
+export default function HowItWorksPage({
+  whatsappNumber = '233535702336',
+}) {
   const whatsapp = whatsappNumber
     ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-        'Hi FieDirect, I have a question.',
+        'Hi FieDirect, I have a question about apartment sourcing in Spintex.',
       )}`
     : null
 
   return (
     <div>
+
       {/* Page introduction */}
+
       <section className="bg-secondary">
         <div className="page-wrap py-10 sm:py-14">
           <p className="eyebrow">
-            A better way to rent in Accra
+            A better way to rent in Spintex
           </p>
 
           <h1 className="mt-3 max-w-4xl text-4xl font-bold leading-tight text-balance sm:text-5xl lg:text-6xl">
-            From first look to front door, with someone on your side.
+            You tell us what you need.
+            We handle the search.
           </h1>
 
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Find a home, visit with confidence and move in knowing
-            what you are paying for. No runaround. No guesswork.
+            Finding a home shouldn't mean endless calls,
+            wasted trips and unexpected fees. Tell us what
+            you're looking for and let our team find, visit
+            and verify suitable apartments for you.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3">
-            <BrowseHomesLink>Find a home</BrowseHomesLink>
+            <RequestPlaceLink>
+              Request a place
+            </RequestPlaceLink>
 
             <span className="inline-flex h-11 items-center gap-2 rounded-lg border bg-card px-4 text-sm font-medium">
               <Check
                 className="size-4 text-primary"
                 aria-hidden="true"
               />
-              Viewing fee {viewingFee}
+
+              Free to submit a request
             </span>
           </div>
         </div>
       </section>
 
-      {/* Rental process */}
+      {/* Apartment sourcing process */}
+
       <section
         className="page-wrap py-9 sm:py-12"
         aria-labelledby="steps-heading"
@@ -125,27 +157,27 @@ export default function HowItWorksPage({ whatsappNumber = '' }) {
         <div className="flex flex-col gap-2 border-b pb-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="eyebrow">
-              Three steps. One team.
+              Four steps. One team.
             </p>
 
             <h2
               id="steps-heading"
               className="mt-1 text-2xl font-bold sm:text-3xl"
             >
-              A clearer way from search to keys.
+              From your request to your new home.
             </h2>
           </div>
 
           <p className="text-sm text-muted-foreground">
-            You choose the home. We handle the legwork.
+            You set the requirements. We handle the legwork.
           </p>
         </div>
 
-        <ol className="grid md:grid-cols-3">
+        <ol className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {steps.map(({ icon: Icon, title, detail, proof }, index) => (
             <li
               key={title}
-              className="border-b py-6 md:border-b-0 md:py-8 md:not-first:border-l md:not-first:pl-6 md:not-last:pr-6"
+              className="flex flex-col border-b py-6 sm:py-8 xl:border-b-0 xl:not-first:border-l xl:not-first:pl-6"
             >
               <div className="flex items-center justify-between">
                 <span className="grid size-11 place-items-center rounded-full bg-secondary text-primary">
@@ -164,7 +196,7 @@ export default function HowItWorksPage({ whatsappNumber = '' }) {
                 {title}
               </h3>
 
-              <p className="mt-2 min-h-16 max-w-md leading-relaxed text-muted-foreground">
+              <p className="mt-2 leading-relaxed text-muted-foreground">
                 {detail}
               </p>
 
@@ -172,10 +204,10 @@ export default function HowItWorksPage({ whatsappNumber = '' }) {
                 {proof.map((item) => (
                   <li
                     key={item}
-                    className="flex items-center gap-2"
+                    className="flex items-start gap-2"
                   >
                     <Check
-                      className="size-4 shrink-0 text-primary"
+                      className="mt-0.5 size-4 shrink-0 text-primary"
                       aria-hidden="true"
                     />
 
@@ -188,7 +220,88 @@ export default function HowItWorksPage({ whatsappNumber = '' }) {
         </ol>
       </section>
 
+      {/* Pricing overview */}
+
+      <section
+        className="bg-secondary"
+        aria-labelledby="pricing-heading"
+      >
+        <div className="page-wrap py-9 sm:py-12">
+          <div className="grid gap-6 lg:grid-cols-[0.8fr_1.5fr] lg:items-center lg:gap-12">
+
+            <div className="flex flex-col gap-3">
+              <p className="eyebrow">
+                Simple, transparent pricing
+              </p>
+
+              <h2
+                id="pricing-heading"
+                className="text-2xl font-bold text-balance sm:text-3xl"
+              >
+                Pay for the search.
+                Commission only when you secure.
+              </h2>
+
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                Submitting a request is free. We confirm your
+                requirements and agree on the sourcing terms
+                before any payment is made.
+              </p>
+
+              <a
+                href="/#fees"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+              >
+                View sourcing fees and terms
+
+                <ArrowRight
+                  className="size-4"
+                  aria-hidden="true"
+                />
+              </a>
+            </div>
+
+            {/* Pricing cards */}
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="rounded-xl border bg-card p-5 sm:p-6">
+                <p className="font-display text-4xl font-bold text-primary">
+                  {sourcingFee}
+                </p>
+
+                <h3 className="mt-2 font-semibold">
+                  One-time sourcing fee
+                </h3>
+
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  Paid after your request is accepted and you
+                  agree to the sourcing terms, before our
+                  team begins the search.
+                </p>
+              </div>
+
+              <div className="rounded-xl border bg-card p-5 sm:p-6">
+                <p className="font-display text-4xl font-bold text-primary">
+                  {commissionRate}%
+                </p>
+
+                <h3 className="mt-2 font-semibold">
+                  Success commission
+                </h3>
+
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  Calculated on your total agreed rent advance
+                  and payable only when you successfully
+                  secure a home through FieDirect.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* FieDirect service assurances */}
+
       <section
         className="bg-ink text-ink-foreground"
         aria-labelledby="promise-heading"
@@ -234,6 +347,7 @@ export default function HowItWorksPage({ whatsappNumber = '' }) {
       </section>
 
       {/* Call to action */}
+
       <section className="page-wrap py-8 sm:py-10">
         <div className="flex flex-col gap-4 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -242,18 +356,20 @@ export default function HowItWorksPage({ whatsappNumber = '' }) {
             </p>
 
             <h2 className="mt-1 text-2xl font-bold">
-              Let's find your place in Accra.
+              Let's find your place in Spintex.
             </h2>
 
             <p className="mt-1 text-sm text-muted-foreground">
-              Browse homes or ask our team a question.
+              Currently sourcing apartments along Spintex
+              Road and in Baatsona. Submit a free request
+              or ask our team a question.
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2">
-            <BrowseHomesLink>
-              Browse homes
-            </BrowseHomesLink>
+          <div className="flex shrink-0 flex-wrap gap-2">
+            <RequestPlaceLink>
+              Request a place
+            </RequestPlaceLink>
 
             {whatsapp && (
               <a
@@ -275,12 +391,12 @@ export default function HowItWorksPage({ whatsappNumber = '' }) {
   )
 }
 
-// Reusable navigation link
+// Reusable request navigation link
 
-function BrowseHomesLink({ children }) {
+function RequestPlaceLink({ children }) {
   return (
-    <Link
-      to="/listings"
+    <a
+      href="/#request"
       className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       {children}
@@ -289,6 +405,6 @@ function BrowseHomesLink({ children }) {
         className="size-4"
         aria-hidden="true"
       />
-    </Link>
+    </a>
   )
 }
