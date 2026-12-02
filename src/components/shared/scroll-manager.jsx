@@ -1,12 +1,18 @@
-import { useLayoutEffect } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 
 export function ScrollManager({ location }) {
-  const { pathname, hash } = location
+  const { pathname, hash, key } = location
+  const previousPathname = useRef(null)
 
   useLayoutEffect(() => {
     const reduceMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
     ).matches
+
+    const pageChanged =
+      previousPathname.current !== pathname
+
+    previousPathname.current = pathname
 
     // Scroll to a specific section
 
@@ -27,14 +33,16 @@ export function ScrollManager({ location }) {
       return () => cancelAnimationFrame(frame)
     }
 
-    // Reset scroll position when opening a new page
+    // Reset scroll position only when the page changes
 
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: 'instant',
-    })
-  }, [pathname, hash])
+    if (pageChanged) {
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: 'instant',
+      })
+    }
+  }, [pathname, hash, key])
 
   return null
 }
