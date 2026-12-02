@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 import {
   ArrowRight,
   Check,
@@ -248,8 +250,8 @@ export default function HowItWorksPage({
                 before any payment is made.
               </p>
 
-              <a
-                href="/#fees"
+              <Link
+                to="/#fees"
                 className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
               >
                 View sourcing fees and terms
@@ -258,7 +260,7 @@ export default function HowItWorksPage({
                   className="size-4"
                   aria-hidden="true"
                 />
-              </a>
+              </Link>
             </div>
 
             {/* Pricing cards */}
@@ -395,8 +397,8 @@ export default function HowItWorksPage({
 
 function RequestPlaceLink({ children }) {
   return (
-    <a
-      href="/#request"
+    <Link
+      to="/#request"
       className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       {children}
@@ -405,6 +407,6 @@ function RequestPlaceLink({ children }) {
         className="size-4"
         aria-hidden="true"
       />
-    </a>
+    </Link>
   )
 }
