@@ -1,6 +1,6 @@
 import { useId, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
-
+import { Link } from 'react-router-dom'
 import { durationLabel, ghs } from '../../lib/format'
 
 import {
@@ -244,18 +244,19 @@ export function FeeCalculator() {
           </p>
 
           {/* Request a place */}
+{/* Request a place */}
 
-          <a
-            href="#request"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
-          >
-            Request a place
+<Link
+  to="/#request"
+  className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+>
+  Request a place
 
-            <ArrowRight
-              className="size-4"
-              aria-hidden="true"
-            />
-          </a>
+  <ArrowRight
+    className="size-4"
+    aria-hidden="true"
+  />
+</Link>
         </div>
       </div>
     </section>
