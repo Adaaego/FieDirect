@@ -1,29 +1,44 @@
 import { Plus } from 'lucide-react'
 
+import {
+  SOURCING_FEE,
+  SUCCESS_COMMISSION_RATE,
+  SOURCING_WORKING_DAYS,
+  UPDATE_EVERY_WORKING_DAYS,
+  SHORTLIST_MIN,
+  SHORTLIST_TARGET,
+} from '../../lib/data/sourcing-config'
+
+const commissionRate = Math.round(
+  SUCCESS_COMMISSION_RATE * 100
+)
+
+// Frequently asked questions
+
 const faqs = [
   {
-    q: 'Do I pay anything to view a house?',
-    a: 'A viewing costs GH₵70 per person. If you choose the home, you also pay the rent advance, any listed security deposit, the monthly utility/service fee, and FieDirect’s 10% fee on agreements under six months, or 7% from six months onward. The full breakdown is shown before you book or pay.',
+    q: 'Do I have to pay before you start searching?',
+    a: `Submitting a request is completely free. We review your requirements and confirm whether we can help. You only pay the GH₵${SOURCING_FEE} sourcing fee after we accept your request and you agree to the sourcing terms.`,
   },
   {
-    q: 'Why can’t I see the landlord’s number?',
-    a: 'Because we are the agent. We handle the landlord so you don’t get pressured into side deals or asked for “commitment fees”. If anything goes wrong, you call one number: ours.',
+    q: `What does the GH₵${SOURCING_FEE} sourcing fee cover?`,
+    a: `A personalised apartment search, physical property verification, genuine photos and videos, rental-cost breakdowns and arranged viewings. We target ${SHORTLIST_TARGET} suitable homes, with at least ${SHORTLIST_MIN} shortlisted. There are no extra viewing fees for your agreed shortlist.`,
   },
   {
-    q: 'I’m a foreigner. Will landlords accept me?',
-    a: 'We ask every landlord directly and print the answer on the listing. Filter for “Foreigners welcome” and you will only see places where the answer was yes.',
+    q: `When do I pay the ${commissionRate}% success commission?`,
+    a: 'Only when you successfully secure a home through FieDirect. The commission is calculated on your agreed total rent advance. No successful transaction, no commission.',
   },
   {
-    q: 'How do I know the house is still available?',
-    a: 'We recheck with the landlord at least every 72 hours. The date of the last check is on every listing. Reserved and rented places are clearly marked.',
+    q: 'What if I don’t find a home I like?',
+    a: 'If you reject suitable shortlisted homes or withdraw after the search begins, the sourcing fee is retained. If we fail to complete the agreed work, the sourcing fee is refunded. If no suitable home is found despite completing the search, the agreed sourcing terms apply. No success commission is due.',
   },
   {
-    q: 'How can I pay?',
-    a: 'MTN MoMo, Telecel Cash, AT Money, Visa/Mastercard or bank transfer. You get a receipt with a FieDirect reference for every payment.',
+    q: 'How long will my search take?',
+    a: `Up to ${SOURCING_WORKING_DAYS} working days from payment of the sourcing fee, with progress updates every ${UPDATE_EVERY_WORKING_DAYS} working days.`,
   },
   {
-    q: 'Can a landlord list their property?',
-    a: 'Not on the app yet. Landlords can WhatsApp us and our team will come and visit. We only list what we have seen ourselves.',
+    q: 'Which areas do you currently cover?',
+    a: 'We currently source apartments along Spintex Road and in Baatsona. We plan to expand to more areas as we grow.',
   },
 ]
 
@@ -31,20 +46,33 @@ export function Faq() {
   return (
     <section
       id="faq"
+      aria-labelledby="faq-heading"
       className="page-wrap scroll-mt-20 py-8 md:py-10"
     >
       <div className="grid gap-6 border-t pt-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
 
         {/* Section heading */}
-        <div className="flex flex-col gap-2">
-          <p className="eyebrow">Questions</p>
 
-          <h2 className="text-3xl font-bold text-balance sm:text-4xl">
-            What people actually ask us.
+        <div className="flex flex-col gap-2">
+          <p className="eyebrow">
+            Questions
+          </p>
+
+          <h2
+            id="faq-heading"
+            className="text-3xl font-bold text-balance sm:text-4xl"
+          >
+            Before you request a place.
           </h2>
+
+          <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
+            Clear answers and transparent terms before
+            any sourcing work begins.
+          </p>
         </div>
 
         {/* Frequently asked questions */}
+
         <div className="flex flex-col">
           {faqs.map(({ q, a }) => (
             <details
