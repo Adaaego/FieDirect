@@ -12,9 +12,6 @@ export function SiteHeader() {
   const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
 
-  const requestHref =
-    pathname === '/' ? '#request' : '/#request'
-
   return (
     <header className="sticky top-0 z-40 border-b bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/85">
       <div className="page-wrap flex h-16 items-center justify-between gap-4">
@@ -65,13 +62,13 @@ export function SiteHeader() {
 
           {/* Primary call to action */}
 
-          <a
-            href={requestHref}
+          <Link
+            to="/#request"
             onClick={() => setOpen(false)}
             className="inline-flex h-10 shrink-0 items-center justify-center rounded-lg bg-primary px-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 sm:px-5"
           >
             Request a place
-          </a>
+          </Link>
 
           {/* Mobile menu toggle */}
 
