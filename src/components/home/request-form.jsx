@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { ArrowRight, CheckCircle2, Clock3, MessageCircle, ShieldCheck, X } from 'lucide-react'
 import {
   ACCOMMODATION_TYPES,
@@ -30,6 +31,8 @@ const initialForm = {
 }
 
 export function RequestForm() {
+  const location = useLocation()
+  const navigate = useNavigate()
   const [form, setForm] = useState(initialForm)
   const [amenities, setAmenities] = useState([])
   const [errors, setErrors] = useState({})
@@ -37,14 +40,11 @@ export function RequestForm() {
   const [isOpen, setIsOpen] = useState(false)
   const minimum = getMinimumMonthlyBudget(form.area, form.accommodationType)
 
+  // Open the form when a request link is selected
+
   useEffect(() => {
-    const openWhenRequested = () => {
-      if (window.location.hash === '#request') setIsOpen(true)
-    }
-    openWhenRequested()
-    window.addEventListener('hashchange', openWhenRequested)
-    return () => window.removeEventListener('hashchange', openWhenRequested)
-  }, [])
+    if (location.hash === '#request') setIsOpen(true)
+  }, [location.hash, location.key])
 
   function openForm() {
     setSubmitted(false)
@@ -56,8 +56,11 @@ export function RequestForm() {
     setIsOpen(false)
     setSubmitted(false)
     setErrors({})
-    if (window.location.hash === '#request') {
-      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`)
+    if (location.hash === '#request') {
+      navigate(
+        { pathname: location.pathname, search: location.search, hash: '' },
+        { replace: true, state: location.state },
+      )
     }
   }
 
